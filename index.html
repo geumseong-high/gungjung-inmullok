@@ -60,11 +60,13 @@ if(Number.isInteger(i)){[role,title,age,bio,look,like,dislike,relationText]=entr
 else if(Number.isInteger(extraIndex)){[title,role,age,bio,look,relationText]=extras[extraIndex];isExtra=true;}
 else return;
 const ageLabel=typeof age==='number'?age+'세':age;
-detail.querySelector('img').src=card.querySelector('img').src;detail.querySelector('img').alt=title+' 초상';
+const portrait=detail.querySelector('img');
+const preview=card.querySelector('img').src;
+portrait.onerror=()=>{portrait.onerror=null;if(portrait.src!==preview)portrait.src=preview;};
+portrait.src=isExtra?preview:'portrait-hd-'+i+'.webp';detail.querySelector('img').alt=title+' 초상';
 const preferenceRows=isExtra?'':'<dt>좋아하는 것</dt><dd>'+like+'</dd><dt>싫어하는 것</dt><dd>'+dislike+'</dd>';
 detail.querySelector('.copy').innerHTML='<span class="stamp">궁중 인물 기록</span><h2>'+title+'</h2><p>'+role+' · '+ageLabel+'</p><p>'+bio+'</p><dl><dt>신분·직책</dt><dd>'+role+'</dd><dt>외형</dt><dd>'+look+'</dd><dt>관계</dt><dd>'+relationText+'</dd>'+preferenceRows+'</dl>';
 detail.classList.remove('hide');detail.querySelector('article').scrollTop=0;}));
 detail.addEventListener('click',e=>{if(e.target===detail||e.target.closest('.close'))detail.classList.add('hide')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')detail.classList.add('hide')});
 </script></body></html>
-
